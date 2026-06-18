@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolutor de Sistemas de Ecuaciones 2x2</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .equation-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 8px;
+            margin: 0 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistema de Ecuaciones 2x2</h2>
+    <p>Introduce los coeficientes del sistema:</p>
+    
+    <div class="equation-row">
+        <input type="number" id="a1" placeholder="a1" value="2"> <span>x +</span>
+        <input type="number" id="b1" placeholder="b1" value="1"> <span>y =</span>
+        <input type="number" id="c1" placeholder="c1" value="7">
+    </div>
+
+    <div class="equation-row">
+        <input type="number" id="a2" placeholder="a2" value="1"> <span>x -</span>
+        <input type="number" id="b2" placeholder="b2" value="3"> <span>y =</span>
+        <input type="number" id="c2" placeholder="c2" value="-7">
+    </div>
+
+    <button onclick="resolverSistema()">Resolver Sistema</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function resolverSistema() {
+    // Obtener los valores de los inputs
+    const a1 = parseFloat(document.getElementById('a1').value);
+    const b1 = parseFloat(document.getElementById('b1').value);
+    const c1 = parseFloat(document.getElementById('c1').value);
+    
+    const a2 = parseFloat(document.getElementById('a2').value);
+    const b2 = parseFloat(document.getElementById('b2').value);
+    const c2 = parseFloat(document.getElementById('c2').value);
+    
+    const divResultado = document.getElementById('result');
+
+    // Validar que no haya campos vacíos
+    if (isNaN(a1) || isNaN(b1) || isNaN(c1) || isNaN(a2) || isNaN(b2) || isNaN(c2)) {
+        divResultado.className = "error";
+        divResultado.innerHTML = "Por favor, llena todos los campos.";
+        return;
+    }
+
+    // Calcular el determinante principal (D)
+    // D = (a1 * b2) - (b1 * a2)
+    const D = (a1 * b2) - (b1 * a2);
+
+    if (D !== 0) {
+        // El sistema tiene una única solución (Regla de Cramer)
+        const Dx = (c1 * b2) - (b1 * c2);
+        const Dy = (a1 * c2) - (c1 * a2);
+        
+        const x = Dx / D;
+        const y = Dy / D;
+
+        divResultado.className = "success";
+        // .toFixed(2) limita a 2 decimales si el resultado no es entero
+        divResultado.innerHTML = `Solución única:<br>x = ${Number(x.toFixed(4))}<br>y = ${Number(y.toFixed(4))}`;
+    } else {
+        // Si D es cero, puede ser incompatible o indeterminado
+        const Dx = (c1 * b2) - (b1 * c2);
+        
+        if (Dx === 0) {
+            divResultado.className = "error";
+            divResultado.innerHTML = "El sistema tiene infinitas soluciones (Indeterminado).";
+        } else {
+            divResultado.className = "error";
+            divResultado.innerHTML = "El sistema no tiene solución (Incompatible).";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
